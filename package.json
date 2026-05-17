@@ -23,7 +23,6 @@
     "governance",
     "workflow"
   ],
-  "icon": "resources/syntran-icon.png",
   "main": "./dist/extension.js",
   "activationEvents": [
     "onStartupFinished"
