@@ -1,0 +1,123 @@
+{
+  "name": "syntran-vscode",
+  "displayName": "SyntranAI AIEOS",
+  "description": "Governed AI engineering workflows for Claude Code — agents, skills, telemetry, and invocation builder.",
+  "version": "0.1.0",
+  "publisher": "EzperZancivar",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/EzperZancivar/syntran-vscode"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "AI",
+    "Other"
+  ],
+  "keywords": [
+    "claude",
+    "ai",
+    "agent",
+    "governance",
+    "workflow"
+  ],
+  "icon": "resources/syntran-icon.png",
+  "main": "./dist/extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "syntran.setup",
+        "title": "SYNTRAN: Setup Framework",
+        "icon": "$(gear)"
+      },
+      {
+        "command": "syntran.openDashboard",
+        "title": "SYNTRAN: Open Telemetry Dashboard",
+        "icon": "$(graph)"
+      },
+      {
+        "command": "syntran.newProject",
+        "title": "SYNTRAN: New Project Profile",
+        "icon": "$(add)"
+      },
+      {
+        "command": "syntran.launchAgent",
+        "title": "SYNTRAN: Launch Agent",
+        "icon": "$(run)"
+      },
+      {
+        "command": "syntran.copyInvocation",
+        "title": "SYNTRAN: Copy Invocation to Clipboard",
+        "icon": "$(clippy)"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "syntranSidebar",
+          "title": "SyntranAI",
+          "icon": "resources/syntran-icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "syntranSidebar": [
+        {
+          "id": "syntranAgents",
+          "name": "Agents & Skills"
+        },
+        {
+          "id": "syntranProjects",
+          "name": "Projects"
+        }
+      ]
+    },
+    "menus": {
+      "view/item/context": [
+        {
+          "command": "syntran.launchAgent",
+          "when": "viewItem == agent",
+          "group": "inline"
+        },
+        {
+          "command": "syntran.copyInvocation",
+          "when": "viewItem == skill",
+          "group": "inline"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "SyntranAI",
+      "properties": {
+        "syntran.frameworkPath": {
+          "type": "string",
+          "default": "",
+          "description": "Absolute path to your syntran_framework directory. Leave empty to use the bundled snapshot."
+        },
+        "syntran.telemetryPath": {
+          "type": "string",
+          "default": "",
+          "description": "Absolute path to telemetry/usage.csv. Leave empty to auto-detect from frameworkPath."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "node esbuild.js --production",
+    "build": "node esbuild.js",
+    "watch": "node esbuild.js --watch",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.85.0",
+    "esbuild": "^0.21.0",
+    "typescript": "^5.4.0",
+    "@vscode/vsce": "^2.26.0"
+  }
+}
